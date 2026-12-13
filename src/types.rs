@@ -19,6 +19,8 @@ pub enum ChipType {
     Ft232R,
     /// Dual hi-speed chip (FT2232H).
     Ft2232H,
+    /// Dual hi-speed chip with PD (FT2232HP).
+    Ft2232HP,
     /// Quad-port chip (FT4232H).
     Ft4232H,
     /// Single hi-speed chip (FT232H).
@@ -54,7 +56,7 @@ impl ChipType {
             Self::Bm => "BM",
             Self::Ft2232C => "Dual RS232",
             Self::Ft232R => "FT232R USB UART",
-            Self::Ft2232H => "Dual RS232-HS",
+            Self::Ft2232H | Self::Ft2232HP => "Dual RS232-HS",
             Self::Ft4232H => "FT4232H",
             Self::Ft232H => "Single-RS232-HS",
             Self::Ft230X => "FT230X Basic UART",
@@ -66,6 +68,7 @@ impl ChipType {
         match self {
             Self::Am | Self::Bm | Self::Ft232R => 0x6001,
             Self::Ft2232C | Self::Ft2232H => 0x6010,
+            Self::Ft2232HP => 0x6042,
             Self::Ft4232H => 0x6011,
             Self::Ft232H => 0x6014,
             Self::Ft230X => 0x6015,
@@ -80,6 +83,7 @@ impl ChipType {
             Self::Ft2232C => 0x0500,
             Self::Ft232R => 0x0600,
             Self::Ft2232H => 0x0700,
+            Self::Ft2232HP => 0x3000,
             Self::Ft4232H => 0x0800,
             Self::Ft232H => 0x0900,
             Self::Ft230X => 0x1000,

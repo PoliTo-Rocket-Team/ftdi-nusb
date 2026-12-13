@@ -109,7 +109,7 @@ pub fn decode(eeprom: &mut FtdiEeprom, chip_type: ChipType) -> Result<()> {
             eeprom.cbus_function[3] = (eeprom.buf[0x15] >> 4) & 0x0F;
             eeprom.cbus_function[4] = eeprom.buf[0x16] & 0x0F;
         }
-        ChipType::Ft2232H => {
+        ChipType::Ft2232H | ChipType::Ft2232HP => {
             eeprom.channel_a_type = eeprom.buf[0x00] & 0x07;
             eeprom.channel_a_driver = eeprom.buf[0x00] & 0x08 != 0;
             eeprom.channel_b_type = eeprom.buf[0x01] & 0x07;

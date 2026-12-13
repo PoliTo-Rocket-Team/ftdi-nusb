@@ -148,7 +148,7 @@ pub(crate) fn convert_baudrate(
     }
 
     let (best_baud, encoded_divisor) = match chip {
-        ChipType::Ft2232H | ChipType::Ft4232H | ChipType::Ft232H => {
+        ChipType::Ft2232H | ChipType::Ft2232HP | ChipType::Ft4232H | ChipType::Ft232H => {
             if (baudrate as u64) * 10 > (H_CLK as u64) / 0x3FFF {
                 // Use 12 MHz base (120 MHz / 10)
                 let (baud, mut enc) = clkbits(baudrate, H_CLK, 10);

@@ -79,7 +79,7 @@ pub fn build(eeprom: &mut FtdiEeprom, chip_type: ChipType) -> Result<usize> {
         ChipType::Am | ChipType::Bm | ChipType::Ft232R => 96,
         ChipType::Ft2232C => 90,
         ChipType::Ft230X => 88,
-        ChipType::Ft2232H | ChipType::Ft4232H => 86,
+        ChipType::Ft2232H | ChipType::Ft2232HP | ChipType::Ft4232H => 86,
         ChipType::Ft232H => 80,
     };
     let string_space = (manufacturer_size + product_size + serial_size) * 2;
@@ -131,7 +131,7 @@ pub fn build(eeprom: &mut FtdiEeprom, chip_type: ChipType) -> Result<usize> {
 
     // String descriptors
     let string_start = match chip_type {
-        ChipType::Ft2232H | ChipType::Ft4232H => 0x9A,
+        ChipType::Ft2232H | ChipType::Ft2232HP | ChipType::Ft4232H => 0x9A,
         ChipType::Ft232R => 0x98,
         ChipType::Ft2232C => 0x96,
         ChipType::Am | ChipType::Bm => 0x94,
@@ -258,7 +258,7 @@ pub fn build(eeprom: &mut FtdiEeprom, chip_type: ChipType) -> Result<usize> {
                 (eeprom.cbus_function[2] & 0x0F) | ((eeprom.cbus_function[3] & 0x0F) << 4);
             eeprom.buf[0x16] = eeprom.cbus_function[4] & 0x0F;
         }
-        ChipType::Ft2232H => {
+        ChipType::Ft2232H | ChipType::Ft2232HP => {
             eeprom.buf[0x00] = type2bit(eeprom.channel_a_type, ChipType::Ft2232H);
             if eeprom.channel_a_driver {
                 eeprom.buf[0x00] |= 0x08; // DRIVER_VCP
@@ -622,6 +622,7 @@ mod tests {
             ChipType::Ft2232C => 0x46,
             ChipType::Ft232R => 0,
             ChipType::Ft2232H => 0x56,
+            ChipType::Ft2232HP => 0x66,
             ChipType::Ft4232H => 0x56,
             ChipType::Ft232H => 0x56,
             ChipType::Ft230X => 0,
