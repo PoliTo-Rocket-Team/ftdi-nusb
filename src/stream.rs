@@ -188,7 +188,7 @@ impl FtdiDevice {
         num_transfers: usize,
     ) -> Result<FtdiStream<'_>> {
         let chip = self.chip_type();
-        if chip != ChipType::Ft2232H && chip != ChipType::Ft232H {
+        if !matches!(chip, ChipType::Ft2232H | ChipType::Ft232H | ChipType::Ft2232HP) {
             return Err(Error::UnsupportedChip(chip));
         }
         if packets_per_transfer == 0 {

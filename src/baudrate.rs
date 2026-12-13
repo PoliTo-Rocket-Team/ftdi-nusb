@@ -175,7 +175,7 @@ pub(crate) fn convert_baudrate(
     //   (divisor_high_bits & 0xFF00) | interface_index
     // For BM/AM/FT232R, the divisor output is used as-is.
     let index = match chip {
-        ChipType::Ft2232H | ChipType::Ft4232H | ChipType::Ft232H => {
+        ChipType::Ft2232H | ChipType::Ft2232HP | ChipType::Ft4232H | ChipType::Ft232H => {
             let idx = (encoded_divisor >> 8) as u16;
             (idx & 0xFF00) | usb_index
         }

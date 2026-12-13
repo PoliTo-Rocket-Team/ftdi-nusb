@@ -117,7 +117,7 @@ impl MpsseContext {
         let is_h_type = chip.is_h_type();
 
         match chip {
-            ChipType::Ft2232C | ChipType::Ft2232H | ChipType::Ft4232H | ChipType::Ft232H => {}
+            ChipType::Ft2232C | ChipType::Ft2232H | ChipType::Ft2232HP | ChipType::Ft4232H | ChipType::Ft232H => {}
             _ => return Err(Error::UnsupportedChip(chip)),
         }
 

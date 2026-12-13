@@ -21,6 +21,7 @@ fn chip_type_strategy() -> impl Strategy<Value = ChipType> {
         Just(ChipType::Ft2232C),
         Just(ChipType::Ft232R),
         Just(ChipType::Ft2232H),
+		Just(ChipType::Ft2232HP),
         Just(ChipType::Ft4232H),
         Just(ChipType::Ft232H),
         Just(ChipType::Ft230X),

@@ -33,7 +33,7 @@ impl ChipType {
     /// Whether this is an H-type (hi-speed) chip.
     #[inline]
     pub fn is_h_type(self) -> bool {
-        matches!(self, Self::Ft2232H | Self::Ft4232H | Self::Ft232H)
+        matches!(self, Self::Ft2232H | Self::Ft4232H | Self::Ft232H | Self::Ft2232HP)
     }
 
     /// Whether this chip has multiple independent interfaces.
@@ -46,7 +46,7 @@ impl ChipType {
     /// `SetDeviceContext` function.
     #[inline]
     pub fn is_multi_channel(self) -> bool {
-        matches!(self, Self::Ft2232C | Self::Ft2232H | Self::Ft4232H)
+        matches!(self, Self::Ft2232C | Self::Ft2232H | Self::Ft4232H | Self::Ft2232HP)
     }
 
     /// Default product string for this chip type.
@@ -419,6 +419,7 @@ mod tests {
     #[test]
     fn h_type_detection() {
         assert!(ChipType::Ft2232H.is_h_type());
+        assert!(ChipType::Ft2232HP.is_h_type());
         assert!(ChipType::Ft4232H.is_h_type());
         assert!(ChipType::Ft232H.is_h_type());
         assert!(!ChipType::Ft232R.is_h_type());
@@ -433,6 +434,7 @@ mod tests {
         // Multi-channel chips
         assert!(ChipType::Ft2232C.is_multi_channel());
         assert!(ChipType::Ft2232H.is_multi_channel());
+        assert!(ChipType::Ft2232HP.is_multi_channel());
         assert!(ChipType::Ft4232H.is_multi_channel());
         // Single-channel chips
         assert!(!ChipType::Am.is_multi_channel());
@@ -449,6 +451,7 @@ mod tests {
         assert_eq!(ChipType::Ft232R.default_product_id(), 0x6001);
         assert_eq!(ChipType::Ft2232C.default_product_id(), 0x6010);
         assert_eq!(ChipType::Ft2232H.default_product_id(), 0x6010);
+        assert_eq!(ChipType::Ft2232HP.default_product_id(), 0x6042);
         assert_eq!(ChipType::Ft4232H.default_product_id(), 0x6011);
         assert_eq!(ChipType::Ft232H.default_product_id(), 0x6014);
         assert_eq!(ChipType::Ft230X.default_product_id(), 0x6015);
@@ -466,6 +469,7 @@ mod tests {
             ChipType::Ft4232H,
             ChipType::Ft232H,
             ChipType::Ft230X,
+            ChipType::Ft2232HP,
         ];
         for i in 1..types.len() {
             assert!(
